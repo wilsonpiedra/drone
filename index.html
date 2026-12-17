@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#0a0a0a">
+	<title>drone4 by tēio</title>
+
+	<link rel="stylesheet" href="style.css">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+		rel="stylesheet"
+	>
+</head>
+
+<body>
+
+	<main>
+
+		<div class="synth-layout">
+
+			<div class="left-column">
+
+				<button
+					id="power"
+					class="power-button"
+					aria-label="Turn power on"
+					aria-pressed="false"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 14 14"
+						fill="none"
+						stroke="currentColor"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M7 .5V6m4-4.12a6.5 6.5 0 1 1-8 0"/>
+					</svg>
+				</button>
+
+				<section class="visualizer" id="visualizer"></section>
+
+			</div>
+
+			<div class="right-column">
+
+				<div class="oscillators">
+
+					<div class="oscillator">
+						<h2>01</h2>
+						<div class="oscillator-knobs">
+							<div class="control wave-control">
+								<label for="wave-1">WAVEFORM</label>
+								<input type="range" id="wave-1" data-control="waveform" min="0" max="3" step="1" value="0">
+							</div>
+							<div class="control pitch-control">
+								<label for="pitch-1">PITCH</label>
+								<input type="range" id="pitch-1" data-control="knob" data-size="small" data-label="pitch" min="-24" max="24" step="0.01" value="0">
+							</div>
+							<div class="control level-control">
+								<label for="level-1">LEVEL</label>
+								<div class="level-fader">
+									<input type="range" class="level-input" id="level-1" data-control="fader" min="0" max="100" step="1" value="75">
+									<div class="level-handle">
+										<div class="level-handle-inner"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="oscillator">
+						<h2>02</h2>
+						<div class="oscillator-knobs">
+							<div class="control wave-control">
+								<label for="wave-2">WAVEFORM</label>
+								<input type="range" id="wave-2" data-control="waveform" min="0" max="3" step="1" value="0">
+							</div>
+							<div class="control pitch-control">
+								<label for="pitch-2">PITCH</label>
+								<input type="range" id="pitch-2" data-control="knob" data-size="small" data-label="pitch" min="-24" max="24" step="0.01" value="0">
+							</div>
+							<div class="control level-control">
+								<label for="level-2">LEVEL</label>
+								<div class="level-fader">
+									<input type="range" class="level-input" id="level-2" data-control="fader" min="0" max="100" step="1" value="75">
+									<div class="level-handle">
+										<div class="level-handle-inner"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="oscillator">
+						<h2>03</h2>
+						<div class="oscillator-knobs">
+							<div class="control wave-control">
+								<label for="wave-3">WAVEFORM</label>
+								<input type="range" id="wave-3" data-control="waveform" min="0" max="3" step="1" value="0">
+							</div>
+							<div class="control pitch-control">
+								<label for="pitch-3">PITCH</label>
+								<input type="range" id="pitch-3" data-control="knob" data-size="small" data-label="pitch" min="-24" max="24" step="0.01" value="0">
+							</div>
+							<div class="control level-control">
+								<label for="level-3">LEVEL</label>
+								<div class="level-fader">
+									<input type="range" class="level-input" id="level-3" data-control="fader" min="0" max="100" step="1" value="75">
+									<div class="level-handle">
+										<div class="level-handle-inner"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="oscillator">
+						<h2>04</h2>
+						<div class="oscillator-knobs">
+							<div class="control wave-control">
+								<label for="wave-4">WAVEFORM</label>
+								<input type="range" id="wave-4" data-control="waveform" min="0" max="3" step="1" value="0">
+							</div>
+							<div class="control pitch-control">
+								<label for="pitch-4">PITCH</label>
+								<input type="range" id="pitch-4" data-control="knob" data-size="small" data-label="pitch" min="-24" max="24" step="0.01" value="0">
+							</div>
+							<div class="control level-control">
+								<label for="level-4">LEVEL</label>
+								<div class="level-fader">
+									<input type="range" class="level-input" id="level-4" data-control="fader" min="0" max="100" step="1" value="75">
+									<div class="level-handle">
+										<div class="level-handle-inner"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="pair-groups">
+
+					<div class="pair">
+						<h2>01 / 02</h2>
+						<div class="pair-controls">
+							<div class="control">
+								<label for="pair-1-fm">CROSS-FM</label>
+								<input type="range" id="pair-1-fm" data-control="knob" data-size="medium" data-label="fm" min="0" max="100" step="1" value="0">
+							</div>
+							<div class="control">
+								<label for="pair-1-lfo">LFO</label>
+								<input type="range" id="pair-1-lfo" data-control="knob" data-size="medium" data-label="lfo" min="0" max="100" step="1" value="0">
+							</div>
+							<div class="control">
+								<label for="pair-1-lfo-rate">LFO RATE</label>
+								<input type="range" id="pair-1-lfo-rate" data-control="knob" data-size="medium" data-label="lfo rate" min="0.01" max="10" step="0.01" value="0.25">
+							</div>
+						</div>
+					</div>
+
+					<div class="pair">
+						<h2>03 / 04</h2>
+						<div class="pair-controls">
+							<div class="control">
+								<label for="pair-2-fm">CROSS-FM</label>
+								<input type="range" id="pair-2-fm" data-control="knob" data-size="medium" data-label="fm" min="0" max="100" step="1" value="0">
+							</div>
+							<div class="control">
+								<label for="pair-2-lfo">LFO</label>
+								<input type="range" id="pair-2-lfo" data-control="knob" data-size="medium" data-label="lfo" min="0" max="100" step="1" value="0">
+							</div>
+							<div class="control">
+								<label for="pair-2-lfo-rate">LFO RATE</label>
+								<input type="range" id="pair-2-lfo-rate" data-control="knob" data-size="medium" data-label="lfo rate" min="0.01" max="10" step="0.01" value="0.42">
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+		<section class="global-section">
+
+			<div class="control">
+				<label for="transpose">
+					TRANSPOSE
+					<span id="transpose-value">0 st</span>
+				</label>
+				<input type="range" id="transpose" data-control="knob" data-size="medium" data-label="transpose" min="-24" max="24" step="1" value="0">
+			</div>
+
+			<div class="control">
+				<label for="spread">
+					DETUNE SPREAD
+					<span id="spread-value">0 ct</span>
+				</label>
+				<input type="range" id="spread" data-control="knob" data-size="medium" data-label="detune spread" min="0" max="50" step="1" value="0">
+			</div>
+
+			<div class="control">
+				<label for="drift-rate">
+					DRIFT RATE
+					<span id="drift-rate-value">0.18 Hz</span>
+				</label>
+				<input type="range" id="drift-rate" data-control="knob" data-size="medium" data-label="drift rate" min="0.05" max="2" step="0.01" value="0.18">
+			</div>
+
+			<div class="control">
+				<label for="drift-depth">
+					DRIFT DEPTH
+					<span id="drift-depth-value">0 ct</span>
+				</label>
+				<input type="range" id="drift-depth" data-control="knob" data-size="medium" data-label="drift depth" min="0" max="40" step="1" value="0">
+			</div>
+
+			<div class="control">
+				<label for="cutoff">
+					FILTER CUTOFF
+					<span id="cutoff-value">520 Hz</span>
+				</label>
+				<input type="range" id="cutoff" data-control="knob" data-size="medium" data-label="filter cutoff" min="80" max="4000" step="1" value="520">
+			</div>
+
+			<div class="control">
+				<label for="resonance">
+					RESONANCE
+					<span id="resonance-value">0.7</span>
+				</label>
+				<input type="range" id="resonance" data-control="knob" data-size="medium" data-label="resonance" min="0.5" max="16" step="0.1" value="0.7">
+			</div>
+
+			<div class="control">
+				<label for="width">
+					STEREO WIDTH
+					<span id="width-value">78%</span>
+				</label>
+				<input type="range" id="width" data-control="knob" data-size="medium" data-label="stereo width" min="0" max="100" step="1" value="78">
+			</div>
+
+			<div class="control">
+				<label for="reverb">
+					SPACE REVERB
+					<span id="reverb-value">0%</span>
+				</label>
+				<input type="range" id="reverb" data-control="knob" data-size="medium" data-label="space reverb" min="0" max="100" step="1" value="0">
+			</div>
+
+			<div class="control">
+				<label for="grain">
+					GRAIN CLOUD
+					<span id="grain-value">0%</span>
+				</label>
+				<input type="range" id="grain" data-control="knob" data-size="medium" data-label="grain cloud" min="0" max="100" step="1" value="0">
+			</div>
+
+			<div class="control">
+				<label for="master-volume">
+					MASTER VOLUME
+					<span id="master-volume-value">100%</span>
+				</label>
+				<input type="range" id="master-volume" data-control="knob" data-size="medium" data-label="master volume" min="0" max="100" step="1" value="100">
+			</div>
+
+		</section>
+
+	</main>
+
+	<script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+	<script src="audio-engine.js"></script>
+	<script src="controls.js"></script>
+	<script src="visualizer.js"></script>
+
+</body>
+
+</html>
