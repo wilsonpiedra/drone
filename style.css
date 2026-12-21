@@ -1,6 +1,6 @@
 
 /* ========================================
-   RESET & VARIABLES
+   1. RESET & VARIABLES
 ======================================== */
 
 * {
@@ -15,28 +15,33 @@
     --border: #313131;
     --accent: #a8d9f5;
 
+    /* Knob insets */
     --knob-inset-small: 12%;
     --knob-inset-medium: 9%;
     --knob-inset-large: 10.4%;
 
+    /* Knob sizes */
     --knob-small: 48px;
     --knob-medium: 60px;
     --knob-large: 88px;
 
+    /* Small knob indicator */
     --indicator-small-width: 3px;
     --indicator-small-height: 5px;
     --indicator-small-distance: 21px;
 
+    /* Medium knob indicator */
     --indicator-medium-width: 6px;
     --indicator-medium-height: 6px;
     --indicator-medium-distance: 27px;
 
+    /* Large knob indicator */
     --indicator-large-width: 5.5px;
     --indicator-large-height: 11px;
     --indicator-large-distance: 40px;
-
     --indicator-large-radius: 1.83px;
 
+    /* Knob arcs */
     --arc-small: 64px;
     --arc-medium: 80px;
     --arc-large: 117.33px;
@@ -45,18 +50,20 @@
     --arc-stroke-medium: 1.8;
     --arc-stroke-large: 1.5;
 
+    /* Faders */
     --fader-track: #050505;
     --fader-fill: #e0e0e0;
     --fader-handle: 24px;
     --fader-track-width: 4px;
 
-    --control-gap: 32px;
+    /* Layout spacing */
+    --control-gap: 64px;
     --column-gap: 64px;
 }
 
 
 /* ========================================
-   BODY & PAGE
+   2. BODY & PAGE
 ======================================== */
 
 body {
@@ -83,12 +90,11 @@ main {
 
 
 /* ========================================
-   MAIN LAYOUT
+   3. MAIN LAYOUT
 ======================================== */
 
 .synth-layout {
     display: grid;
-
     grid-template-columns: max-content max-content;
 
     align-items: stretch;
@@ -105,7 +111,7 @@ main {
 
 
 /* ========================================
-   LEFT COLUMN
+   4. LEFT COLUMN
 ======================================== */
 
 .left-column {
@@ -115,15 +121,14 @@ main {
 
     min-width: 0;
     width: max-content;
+    height: 100%;
 
     gap: var(--control-gap);
-
-    height: 100%;
 }
 
 
 /* ========================================
-   LEFT ROW 1
+   5. LEFT ROW 1
    POWER + MASTER VOLUME
 ======================================== */
 
@@ -144,7 +149,7 @@ main {
 
 
 /* ========================================
-   LEFT ROW 2
+   6. LEFT ROW 2
    THREE GENERAL KNOBS
    PUSHED TO BOTTOM
 ======================================== */
@@ -168,7 +173,7 @@ main {
 
 
 /* ========================================
-   RIGHT COLUMN
+   7. RIGHT COLUMN
 ======================================== */
 
 .right-column {
@@ -184,7 +189,7 @@ main {
 
 
 /* ========================================
-   RIGHT ROW 1
+   8. RIGHT ROW 1
    SIX PAIR CONTROLS
 ======================================== */
 
@@ -221,7 +226,7 @@ main {
 
 
 /* ========================================
-   PAIR CONTROL LAYOUT
+   9. PAIR CONTROL LAYOUT
 ======================================== */
 
 .pair-controls {
@@ -259,7 +264,7 @@ main {
 
 
 /* ========================================
-   RIGHT ROW 2
+   10. RIGHT ROW 2
    FOUR OSCILLATORS
 ======================================== */
 
@@ -272,6 +277,7 @@ main {
 
     width: 100%;
     min-width: 0;
+
     margin-bottom: 32px;
 }
 
@@ -287,6 +293,11 @@ main {
 }
 
 .oscillator h2 {
+    margin: 0;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
 
     color: var(--bright);
 
@@ -303,7 +314,7 @@ main {
 
 
 /* ========================================
-   OSCILLATOR CONTROL LAYOUT
+   11. OSCILLATOR CONTROL LAYOUT
 ======================================== */
 
 .oscillator-knobs {
@@ -318,14 +329,156 @@ main {
     margin-bottom: 0;
 }
 
+
+/* ========================================
+   12. WAVEFORM CONTROL
+======================================== */
+
 .wave-control {
     width: 64px;
     height: 96px;
 
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0;
+    min-width: 0;
+
+    margin-bottom: 32px;
+}
+
+.wave-control > label {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 12px;
+    letter-spacing: 0.4px;
+
+    text-align: center;
+}
+
+.wave-knob {
+    position: relative;
+    top: -4px;
+
+    width: 82px;
+    height: 82px;
+
+    display: flex;
     align-items: center;
     justify-content: center;
 }
+
+.wave-knob .wave-center-knob {
+    position: relative;
+    z-index: 1;
+
+    width: var(--knob-small);
+    height: var(--knob-small);
+
+    flex: 0 0 var(--knob-small);
+
+    pointer-events: none;
+}
+
+.wave-knob .knob-indicator {
+    width: 3px;
+    height: 16px;
+
+    margin: 0;
+
+    border-radius: 2px;
+
+    background: var(--bright);
+
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--rotation, -135deg))
+        translateY(-17px);
+
+    pointer-events: none;
+}
+
+.wave-icon {
+    position: absolute;
+    z-index: 3;
+
+    width: 16px;
+    height: 16px;
+
+    padding: 0;
+    border: none;
+
+    background: transparent;
+    color: #303030;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: color 0.15s ease;
+}
+
+.wave-icon:hover,
+.wave-icon.active {
+    color: var(--bright);
+}
+
+.wave-icon svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    fill: currentColor;
+}
+
+.wave-icon:nth-child(2) {
+    left: 8px;
+    bottom: 8px;
+}
+
+.wave-icon:nth-child(3) {
+    left: 8px;
+    top: 8px;
+}
+
+.wave-icon:nth-child(4) {
+    right: 8px;
+    top: 8px;
+}
+
+.wave-icon:nth-child(5) {
+    right: 8px;
+    bottom: 8px;
+}
+
+.wave-input {
+    position: absolute !important;
+
+    width: 1px !important;
+    height: 1px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    overflow: hidden !important;
+
+    clip: rect(0, 0, 0, 0) !important;
+
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+
+/* ========================================
+   13. LEVEL CONTROL & FADER POSITION
+======================================== */
 
 .level-control {
     position: absolute;
@@ -346,17 +499,26 @@ main {
 }
 
 .level-control label {
+    position: absolute;
+
+    top: -24px;
+    left: 0;
+
+    width: 100%;
+
     color: var(--text);
 
     font-size: 12px;
     letter-spacing: 0.4px;
 
-    margin-bottom: 16px;
+    text-align: center;
+
+    margin: 0;
 }
 
 
 /* ========================================
-   RIGHT ROW 3
+   14. RIGHT ROW 3
    SIX GENERAL PARAMETERS
 ======================================== */
 
@@ -377,7 +539,7 @@ main {
 
 
 /* ========================================
-   VISUALIZER
+   15. VISUALIZER
 ======================================== */
 
 .visualizer {
@@ -388,7 +550,6 @@ main {
 
     height: 220px;
     min-height: 220px;
-
 
     overflow: hidden;
     isolation: isolate;
@@ -412,7 +573,7 @@ main {
 
 
 /* ========================================
-   POWER BUTTON
+   16. POWER BUTTON
 ======================================== */
 
 .power-button,
@@ -425,6 +586,7 @@ main {
 
 .power-button {
     position: relative;
+    top: 40px;
 
     display: flex;
     align-items: center;
@@ -432,6 +594,7 @@ main {
 
     width: var(--knob-medium);
     height: var(--knob-medium);
+
     flex: 0 0 var(--knob-medium);
 
     padding: 0;
@@ -517,7 +680,7 @@ main {
 
 
 /* ========================================
-   CONTROL LABELS
+   17. CONTROL LABELS
 ======================================== */
 
 .control {
@@ -549,7 +712,7 @@ label {
 
 
 /* ========================================
-   KNOB BASE
+   18. KNOB BASE
 ======================================== */
 
 .knob-control {
@@ -618,7 +781,7 @@ label {
 
 
 /* ========================================
-   KNOB SIZE VARIANTS
+   19. KNOB SIZE VARIANTS
 ======================================== */
 
 .knob-small {
@@ -659,7 +822,6 @@ label {
 
     --arc-size: var(--arc-large);
     --arc-stroke: var(--arc-stroke-large);
-    --arc-stroke: var(--arc-stroke-large);
     --knob-inset: var(--knob-inset-large);
 
     --indicator-width: var(--indicator-large-width);
@@ -669,7 +831,7 @@ label {
 
 
 /* ========================================
-   KNOB INDICATOR
+   20. KNOB INDICATOR
 ======================================== */
 
 .knob-indicator {
@@ -702,7 +864,7 @@ label {
 
 
 /* ========================================
-   KNOB LABELS & VALUES
+   21. KNOB LABELS & VALUES
 ======================================== */
 
 .knob-control label {
@@ -731,7 +893,7 @@ label {
 
 
 /* ========================================
-   KNOB PROGRESS ARC
+   22. KNOB PROGRESS ARC
 ======================================== */
 
 .knob-arc {
@@ -776,7 +938,7 @@ label {
 
 
 /* ========================================
-   HIDDEN KNOB INPUT
+   23. HIDDEN KNOB INPUT
 ======================================== */
 
 .knob-input {
@@ -798,159 +960,18 @@ label {
 
 
 /* ========================================
-   WAVEFORM CONTROL
-======================================== */
-
-.wave-control {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    gap: 0;
-    min-width: 0;
-
-    margin-bottom: 32px;
-    margin-top: 10px;
-}
-
-.wave-control > label {
-    margin: 0;
-
-    color: var(--text);
-
-    font-size: 12px;
-    letter-spacing: 0.4px;
-
-    text-align: center;
-}
-
-.wave-knob {
-    position: relative;
-
-    width: 82px;
-    height: 82px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.wave-knob .wave-center-knob {
-    position: relative;
-    z-index: 1;
-
-    width: var(--knob-small);
-    height: var(--knob-small);
-
-    flex: 0 0 var(--knob-small);
-
-    pointer-events: none;
-}
-
-.wave-knob .knob-indicator {
-    width: 3px;
-    height: 16px;
-
-    margin: 0;
-
-    border-radius: 2px;
-
-    background: var(--bright);
-
-    transform:
-        translate(-50%, -50%)
-        rotate(var(--rotation, -135deg))
-        translateY(-17px);
-
-    pointer-events: none;
-}
-
-.wave-icon {
-    position: absolute;
-    z-index: 3;
-
-    width: 16px;
-    height: 16px;
-
-    padding: 0;
-    border: none;
-
-    background: transparent;
-    color: #666;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-
-    transition: color 0.15s ease;
-}
-
-.wave-icon:hover,
-.wave-icon.active {
-    color: var(--bright);
-}
-
-.wave-icon svg {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    fill: currentColor;
-}
-
-.wave-icon:nth-child(2) {
-    left: 8px;
-    bottom: 8px;
-}
-
-.wave-icon:nth-child(3) {
-    left: 8px;
-    top: 8px;
-}
-
-.wave-icon:nth-child(4) {
-    right: 8px;
-    top: 8px;
-}
-
-.wave-icon:nth-child(5) {
-    right: 8px;
-    bottom: 8px;
-}
-
-.wave-input {
-    position: absolute !important;
-
-    width: 1px !important;
-    height: 1px !important;
-
-    padding: 0 !important;
-    margin: 0 !important;
-
-    overflow: hidden !important;
-
-    clip: rect(0, 0, 0, 0) !important;
-
-    white-space: nowrap !important;
-    border: 0 !important;
-}
-
-
-/* ========================================
-   FADER BASE
+   24. FADER BASE
 ======================================== */
 
 .level-fader {
     position: relative;
+    top: 2px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    height: 160px;
+    height: 164px;
     width: 24px;
 }
 
@@ -1006,7 +1027,7 @@ input.level-input {
     direction: rtl;
 
     width: 28px;
-    height: 160px;
+    height: 164px;
 
     margin: 0;
     padding: 0;
@@ -1073,7 +1094,7 @@ input.level-input:focus-visible + .level-handle {
 
 
 /* ========================================
-   HORIZONTAL RANGE SLIDERS
+   25. HORIZONTAL RANGE SLIDERS
 ======================================== */
 
 input[type="range"]:not(.level-input) {
@@ -1164,7 +1185,7 @@ input[type="range"]:focus-visible:not(.level-input)::-moz-range-thumb {
 
 
 /* ========================================
-   KNOB INTERACTION
+   26. KNOB INTERACTION
 ======================================== */
 
 .knob,
@@ -1178,12 +1199,31 @@ input[type="range"]:focus-visible:not(.level-input)::-moz-range-thumb {
 
     box-shadow:
         0 2px 4px rgb(0 0 0 / 60%),
-        inset 0 1px 1px rgb(255 255 255 / 3%);
+        inset 0 1px 1px rgb(0 0 0 / 3%);
 }
 
 
 /* ========================================
-   RESPONSIVE
+   27. SPECIAL KNOB POSITIONING
+======================================== */
+
+/* Master volume */
+
+.knob-control:has(#master-volume) {
+    position: relative;
+    top: 30px;
+}
+
+/* General knobs in left column */
+
+.knob-control:has(.left-general-knob) {
+    position: relative;
+    top: -14px;
+}
+
+
+/* ========================================
+   28. RESPONSIVE LAYOUT
 ======================================== */
 
 @media (max-width: 1050px) {
@@ -1237,7 +1277,7 @@ input[type="range"]:focus-visible:not(.level-input)::-moz-range-thumb {
 
 
 /* ========================================
-   PHONE
+   29. PHONE
 ======================================== */
 
 @media (max-width: 700px) {
@@ -1289,12 +1329,11 @@ input[type="range"]:focus-visible:not(.level-input)::-moz-range-thumb {
     .left-top-row {
         gap: 32px;
     }
-
 }
 
 
 /* ========================================
-   SMALL PHONE
+   30. SMALL PHONE
 ======================================== */
 
 @media (max-width: 400px) {
@@ -1314,5 +1353,4 @@ input[type="range"]:focus-visible:not(.level-input)::-moz-range-thumb {
     .left-top-row {
         gap: 24px;
     }
-
 }
