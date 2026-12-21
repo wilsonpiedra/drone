@@ -9,11 +9,8 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -24,7 +21,7 @@
 
         <section class="left-column">
 
-            <!-- ROW 1: POWER -->
+            <!-- ROW 1: POWER + MASTER VOLUME -->
 
             <div class="left-top-row">
 
@@ -44,12 +41,6 @@
 
                 </button>
 
-            </div>
-
-            <!-- ROW 2: MASTER VOLUME -->
-
-            <div class="left-master-row">
-
                 <div class="control">
                     <label for="master-volume">
                         MASTER VOLUME
@@ -58,6 +49,7 @@
 
                     <input type="range"
                         id="master-volume"
+                        class="master-volume-knob"
                         data-control="knob"
                         data-size="medium"
                         data-label="master volume"
@@ -81,6 +73,7 @@
 
                     <input type="range"
                         id="width"
+                        class="left-general-knob"
                         data-control="knob"
                         data-size="medium"
                         data-label="stereo width"
@@ -98,6 +91,7 @@
 
                     <input type="range"
                         id="reverb"
+                        class="left-general-knob"
                         data-control="knob"
                         data-size="medium"
                         data-label="space reverb"
@@ -115,6 +109,7 @@
 
                     <input type="range"
                         id="grain"
+                        class="left-general-knob"
                         data-control="knob"
                         data-size="medium"
                         data-label="grain cloud"
