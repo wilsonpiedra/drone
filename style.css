@@ -11,7 +11,6 @@
     color-scheme: dark;
 
     /* Colors */
-
     --bg: #0a0a0a;
     --surface: #171717;
     --text: #929292;
@@ -20,91 +19,75 @@
     --accent: #a8d9f5;
 
     /* Knob outer shell */
-
     --knob-top: #1a1a1a;
     --knob-bottom: #020202;
 
     /* Knob inner face */
-
     --knob-center-top: #000;
     --knob-center-bottom: #222;
 
     /* Knob borders */
-
     --knob-border-top: rgb(255 255 255 / 1%);
     --knob-border-middle: rgb(255 255 255 / 12%);
     --knob-border-bottom: rgb(255 255 255 / 8%);
 
     /* Knob shadows */
-
     --knob-shadow: rgb(0 0 0 / 60%);
     --knob-highlight: rgb(255 255 255 / 3%);
     --knob-inset-shadow: rgb(0 0 0 / 70%);
 
     /* Indicators */
-
     --indicator: #e0e0e0;
     --indicator-gradient: var(--indicator);
     --indicator-shadow: 0 0 2px rgb(255 255 255 / 15%);
 
     /* Arcs */
-
     --arc-track: #303030;
     --arc-fill: #fff;
 
     /* Faders */
-
     --fader-track: #050505;
     --fader-fill: #e0e0e0;
 
     /* Waveform selector */
-
     --wave-inactive: #303030;
     --wave-active: #e0e0e0;
 
     /* Visualizer */
-
     --visualizer-bg: #000;
     --visualizer-shadow: #000;
 
     /* Power button */
-
     --power-off: #666;
     --power-on: #fff;
 
     /* Knob insets */
-
     --knob-inset-small: 12%;
     --knob-inset-medium: 9%;
     --knob-inset-large: 10.4%;
 
     /* Knob sizes */
-
     --knob-small: 48px;
     --knob-medium: 60px;
     --knob-large: 88px;
 
     /* Small knob indicator */
-
     --indicator-small-width: 3px;
     --indicator-small-height: 6px;
     --indicator-small-distance: 21px;
 
     /* Medium knob indicator */
-
     --indicator-medium-width: 7px;
     --indicator-medium-height: 7px;
     --indicator-medium-distance: 27px;
 
     /* Large knob indicator */
-
     --indicator-large-width: 5.5px;
     --indicator-large-height: 11px;
     --indicator-large-distance: 40px;
     --indicator-large-radius: 1.83px;
 
     /* Knob arcs */
-
     --arc-small: 64px;
     --arc-medium: 80px;
     --arc-large: 117.33px;
@@ -114,12 +97,10 @@
     --arc-stroke-large: 1.5;
 
     /* Fader dimensions */
-
     --fader-handle: 24px;
     --fader-track-width: 4px;
 
     /* Layout spacing */
-
     --control-gap: 64px;
     --column-gap: 64px;
 }
@@ -133,7 +114,6 @@
     color-scheme: light;
 
     /* Colors */
-
     --bg: #e8e8e6;
     --surface: #dededc;
     --text: #747474;
@@ -142,29 +122,24 @@
     --accent: #82b9d8;
 
     /* Knob outer shell */
-
     --knob-top: #D9D9D9;
     --knob-bottom: #737373;
 
     /* Knob inner face */
-
     --knob-center-top: #5C5C5C;
     --knob-center-bottom: #CECECE;
 
     /* Knob borders */
-
     --knob-border-top: rgb(133 133 133 / 30%);
     --knob-border-middle: rgb(133 133 133 / 30%);
     --knob-border-bottom: rgb(133 133 133 / 30%);
 
     /* Knob shadows */
-
     --knob-shadow: rgb(0 0 0 / 20%);
     --knob-highlight: rgb(255 255 255 / 10%);
     --knob-inset-shadow: rgb(0 0 0 / 15%);
 
     /* Indicators */
-
     --indicator: #292929;
 
     --indicator-gradient: linear-gradient(
@@ -176,27 +151,22 @@
     --indicator-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.72);
 
     /* Arcs */
-
     --arc-track: #c2c2c2;
     --arc-fill: #303030;
 
     /* Faders */
-
     --fader-track: #dedede;
     --fader-fill: #404040;
 
     /* Waveform selector */
-
     --wave-inactive: #999999;
     --wave-active: #404040;
 
     /* Visualizer */
-
     --visualizer-bg: #e2e2e0;
     --visualizer-shadow: #c9c9c7;
 
     /* Power button */
-
     --power-off: #505050;
     --power-on: #fff;
 }
@@ -333,8 +303,7 @@ main {
 
 
 /* ========================================
-   9. RIGHT ROW 1
-   SIX PAIR CONTROLS
+   9. PAIR CONTROL GROUPS
 ======================================== */
 
 .pair-controls-row {
@@ -410,8 +379,7 @@ main {
 
 
 /* ========================================
-   11. RIGHT ROW 2
-   FOUR OSCILLATORS
+   11. OSCILLATORS
 ======================================== */
 
 .oscillators-row {
@@ -659,8 +627,7 @@ main {
 
 
 /* ========================================
-   15. RIGHT ROW 3
-   SIX GENERAL PARAMETERS
+   15. GENERAL PARAMETERS
 ======================================== */
 
 .general-parameters-row {
@@ -680,7 +647,7 @@ main {
 
 
 /* ========================================
-   16. CONTROL LABELS
+   16. SHARED CONTROL LABELS
 ======================================== */
 
 .control {
@@ -1117,7 +1084,8 @@ input.level-input {
         box-shadow 0.25s ease;
 }
 
-.level-handle-inner {
+.level-handle-inner,
+.theme-handle-inner {
     position: absolute;
     inset: 10.4%;
 
@@ -1652,35 +1620,6 @@ input[type="range"]:focus-visible:not(.level-input)::-moz-range-thumb {
 
     transition:
         left 0.25s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.theme-handle-inner {
-    position: absolute;
-    inset: 10.4%;
-
-    border-radius: 50%;
-
-    background:
-        linear-gradient(
-            180deg,
-            var(--knob-center-top) 0%,
-            var(--knob-center-bottom) 100%
-        ) padding-box,
-        linear-gradient(
-            180deg,
-            var(--knob-border-top) 0%,
-            var(--knob-border-middle) 50%,
-            var(--knob-border-bottom) 100%
-        ) border-box;
-
-    border: 1px solid transparent;
-
-    box-shadow:
-        inset 0 1px 2px var(--knob-inset-shadow);
-
-    transition:
         background 0.25s ease,
         box-shadow 0.25s ease;
 }
