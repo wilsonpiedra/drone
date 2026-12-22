@@ -939,3 +939,30 @@
 	initFromDOM();
 	initializeControls();
 })();
+
+const themeToggle = document.getElementById("theme-toggle");
+const themeLabel = document.getElementById("theme-label");
+const themeIcon = document.getElementById("theme-icon");
+
+function setTheme(theme) {
+    document.documentElement.classList.toggle("light", theme === "light");
+
+    document.documentElement.style.colorScheme = theme;
+
+    themeLabel.textContent = theme === "light" ? "dark" : "light";
+
+    document.querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", theme === "light" ? "#f5f5f5" : "#0a0a0a");
+
+    localStorage.setItem("theme", theme);
+}
+
+const savedTheme = localStorage.getItem("theme");
+
+setTheme(savedTheme === "light" ? "light" : "dark");
+
+themeToggle.addEventListener("click", () => {
+    const isLight = document.documentElement.classList.contains("light");
+
+    setTheme(isLight ? "dark" : "light");
+});
