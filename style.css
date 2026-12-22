@@ -843,10 +843,7 @@ label {
 
     pointer-events: none;
 
-    transition:
-        transform 0.15s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease;
+    transition: none;
 }
 
 
